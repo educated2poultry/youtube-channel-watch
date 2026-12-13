@@ -1,0 +1,27 @@
+[Unit]
+Description=YouTube channel availability watch
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=youtube-watch
+Group=youtube-watch
+WorkingDirectory=/opt/youtube-watch
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/etc/youtube-watch.env
+ExecStart=/opt/youtube-watch/.venv/bin/python inventory.py --no-browser --port 8765 --data-dir /var/lib/youtube-watch
+Restart=on-failure
+RestartSec=10
+StateDirectory=youtube-watch
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/youtube-watch
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
